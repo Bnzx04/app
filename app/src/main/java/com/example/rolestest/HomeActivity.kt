@@ -27,6 +27,12 @@ class HomeActivity : ComponentActivity() {
                 role = role,
                 onAdminClick = {
 
+                    val intent = Intent(this, AdminActivity::class.java)
+
+                    intent.putExtra("role", role)
+
+                    startActivity(intent)
+
                     startActivity(
                         Intent(this, AdminActivity::class.java)
                     )
@@ -67,6 +73,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        if (role == "admin")
         Button(
             onClick = onAdminClick
         ) {
